@@ -26,14 +26,14 @@
               data-accordion="false" id="navigation">
               <li class="nav-item">
                 <!-- <router-link href="/" class="nav-link active"> -->
-                <router-link to="/">
+                <router-link to="/" class="nav-link">
                   <i class="nav-icon bi bi-house"></i>
                   <p>Dashboard</p>
                 </router-link>
               </li>
               <li class="nav-item">
                 <!-- <router-link href="./checkin.html" class="nav-link"> -->
-                <router-link to="/hello">
+                <router-link to="/hello" class="nav-link">
                   <i class="nav-icon bi bi-check-lg"></i>
                   <p>Check In</p>
                 </router-link>

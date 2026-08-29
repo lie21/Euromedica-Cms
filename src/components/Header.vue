@@ -1,3 +1,19 @@
+<script setup>
+const toggleSidebar = () => {
+    document.body.classList.toggle('sidebar-collapse')
+}
+
+const setTheme = (theme) => {
+    document.documentElement.setAttribute(
+        'data-bs-theme',
+        theme
+    )
+}
+
+getProfile();
+// setLogout();
+</script>
+
 <template>
     <nav class="app-header navbar navbar-expand bg-body">
         <!--begin::Container-->
@@ -39,6 +55,7 @@
                     class="dropdown-item d-flex align-items-center"
                     data-bs-theme-value="light"
                     aria-pressed="false"
+                    @click="setTheme('light')"
                   >
                     <i class="bi bi-sun-fill me-2"></i>
                     Light
@@ -51,6 +68,7 @@
                     class="dropdown-item d-flex align-items-center"
                     data-bs-theme-value="dark"
                     aria-pressed="false"
+                    @click="setTheme('dark')"
                   >
                     <i class="bi bi-moon-fill me-2"></i>
                     Dark
@@ -63,6 +81,7 @@
                     class="dropdown-item d-flex align-items-center active"
                     data-bs-theme-value="auto"
                     aria-pressed="true"
+                    @click="setTheme('auto')"
                   >
                     <i class="bi bi-circle-half me-2"></i>
                     Auto
@@ -84,7 +103,7 @@
                 <span id="username" class="d-none d-md-inline"></span>
               </a>              
             </li>
-            <a id="logout" class="btn btn-outline-danger float-end">Sign out</a>
+            <a id="logout" class="btn btn-outline-danger float-end" @click="logout()">Sign out</a>
             <!--end::User Menu Dropdown-->
           </ul>
           <!--end::End Navbar Links-->

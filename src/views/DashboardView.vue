@@ -1,3 +1,6 @@
+<script setup>
+setDashboard();
+</script>
 <template>
   <main class="app-main">
     <!--begin::App Content Header-->
