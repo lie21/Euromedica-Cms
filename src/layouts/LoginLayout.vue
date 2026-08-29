@@ -6,6 +6,7 @@ const email = ref(""), password = ref("")
 const checked = ref(false);
 
 async function login() {
+  let data;
   const params = new URLSearchParams({
         email: email.value,
         password: password.value
@@ -13,12 +14,16 @@ async function login() {
   
   try{
     const res = await axios.post("http://localhost:3000/users/login", params);
+    data = res.data;
     console.log(res.data);
   }
   catch{
     console.error('Error parsing data', error);
   }
   console.log("TES LOGIN | checked = " +checked.value)
+
+  if(checked) localStorage.setItem("token", data.token);
+  else sessionStorage.setItem("token", data.token);
 }
 </script>
 
